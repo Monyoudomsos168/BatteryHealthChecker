@@ -4,7 +4,9 @@
       "Bash(python -c \"import psutil; print\\('psutil ok'\\)\")",
       "Bash(pip install *)",
       "Bash(python batteryhealthchecker.py)",
-      "Bash(python -m PyInstaller --onefile --windowed --name \"BatteryHealthChecker\" --hidden-import psutil batteryhealthchecker.py)"
+      "Bash(python -m PyInstaller --onefile --windowed --name \"BatteryHealthChecker\" --hidden-import psutil batteryhealthchecker.py)",
+      "PowerShell(pyinstaller --version)",
+      "PowerShell(pip install pyinstaller)"
     ]
   }
 }

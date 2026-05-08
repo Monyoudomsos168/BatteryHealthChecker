@@ -1,4 +1,4 @@
-('D:\\5.Project\\Python\\build\\BatteryHealthChecker\\PYZ-00.pyz',
+('D:\\5.Project\\BatteryHealthChecker\\build\\BatteryHealthChecker\\PYZ-00.pyz',
  [('__future__',
    'C:\\Program Files\\Python314\\Lib\\__future__.py',
    'PYMODULE'),
