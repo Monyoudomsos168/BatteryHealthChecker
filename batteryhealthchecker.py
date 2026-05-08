@@ -129,7 +129,7 @@ class BatteryHealthApp:
     def __init__(self, root: tk.Tk):
         self.root = root
         self.root.title("Battery Health Checker")
-        self.root.geometry("580x1060")
+        self.root.geometry("600x750")
         self.root.configure(bg=DARK_BG)
         self.root.resizable(False, False)
         try:
@@ -163,8 +163,40 @@ class BatteryHealthApp:
         )
         self.live_lbl.pack(side="right", padx=20, pady=14)
 
-        # ── canvas / main scroll area ──────────────────────────────────────────
-        outer = tk.Frame(self.root, bg=DARK_BG)
+        # ── scrollable content area ────────────────────────────────────────────
+        container = tk.Frame(self.root, bg=DARK_BG)
+        container.pack(fill="both", expand=True)
+
+        style = ttk.Style()
+        style.theme_use("default")
+        style.configure("Slim.Vertical.TScrollbar",
+                        background=ACCENT, troughcolor=CARD_BG,
+                        arrowcolor=WHITE, bordercolor=DARK_BG, width=10)
+
+        scrollbar = ttk.Scrollbar(container, orient="vertical",
+                                  style="Slim.Vertical.TScrollbar")
+        scrollbar.pack(side="right", fill="y")
+
+        self._scroll_cv = tk.Canvas(container, bg=DARK_BG, highlightthickness=0,
+                                    yscrollcommand=scrollbar.set)
+        self._scroll_cv.pack(side="left", fill="both", expand=True)
+        scrollbar.config(command=self._scroll_cv.yview)
+
+        outer = tk.Frame(self._scroll_cv, bg=DARK_BG)
+        self._scroll_win = self._scroll_cv.create_window((0, 0), window=outer, anchor="nw")
+
+        outer.bind("<Configure>",
+                   lambda _: self._scroll_cv.configure(
+                       scrollregion=self._scroll_cv.bbox("all")))
+        self._scroll_cv.bind("<Configure>",
+                             lambda e: self._scroll_cv.itemconfig(
+                                 self._scroll_win, width=e.width))
+        self._scroll_cv.bind_all("<MouseWheel>",
+                                 lambda e: self._scroll_cv.yview_scroll(
+                                     int(-1 * (e.delta / 120)), "units"))
+
+        # inner padded frame — all cards live here
+        outer = tk.Frame(outer, bg=DARK_BG)
         outer.pack(fill="both", expand=True, padx=20, pady=14)
 
         # Battery gauge card
